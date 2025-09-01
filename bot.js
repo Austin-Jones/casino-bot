@@ -98,6 +98,19 @@ function jackpotAmount(){ return metaGet('jackpot_amount', CONFIG.ROULETTE.jackp
 function jackpotAdd(amount){ const next = Math.max(0, Math.floor(jackpotAmount() + amount)); metaSet('jackpot_amount', next); return next; }
 function jackpotReset(){ metaSet('jackpot_amount', CONFIG.ROULETTE.jackpot.seed); return CONFIG.ROULETTE.jackpot.seed; }
 
+// --- keep-alive HTTP server (for Replit/Glitch free hosting) ---
+import http from "http";
+
+const PORT = process.env.PORT || 3000;
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("ok");
+});
+
+server.listen(PORT, () => {
+  console.log("Keep-alive server listening on port", PORT);
+});
 // ========================
 // Discord Client & Commands
 // ========================
